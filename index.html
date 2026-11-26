@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadQuill AI — Instant Lead Response & Booking Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation & Controls Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+              <line x1="16" y1="8" x2="2" y2="22"></line>
+              <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-name">LeadQuill AI</span>
+              <span class="mode-pill" id="aiModeBadge">Mock AI Demo</span>
+            </div>
+            <p class="brand-subtitle" data-i18n="brandSubtitle">Instant AI replies &amp; booking assistant</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Workspace sections">
+          <button type="button" class="nav-tab active" data-tab="inbox" id="tabInboxBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            <span data-i18n="navInbox">Leads Inbox</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="settings" id="tabSettingsBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span data-i18n="navSettings">Settings</span>
+          </button>
+        </nav>
+
+        <div class="controls-group">
+          <!-- Industry Switcher -->
+          <label class="control-field">
+            <span class="control-label" data-i18n="labelIndustry">Industry</span>
+            <select id="industrySelect" class="select-input" aria-label="Industry">
+              <option value="real_estate">Real Estate</option>
+              <option value="dental_clinic">Dental Clinic</option>
+              <option value="marketing_agency">Marketing Agency</option>
+            </select>
+          </label>
+
+          <!-- Language Switcher -->
+          <label class="control-field">
+            <span class="control-label" data-i18n="labelLanguage">Language</span>
+            <select id="languageSelect" class="select-input" aria-label="Language">
+              <option value="auto">Auto-Detect</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="bn">Bengali</option>
+              <option value="es">Spanish</option>
+            </select>
+          </label>
+
+          <!-- Currency Toggle -->
+          <div class="control-field">
+            <span class="control-label" data-i18n="labelCurrency">Currency</span>
+            <div class="currency-toggle" role="group" aria-label="Currency toggle">
+              <button type="button" class="currency-btn active" data-currency="USD" id="currencyUsdBtn">$ USD</button>
+              <button type="button" class="currency-btn" data-currency="INR" id="currencyInrBtn">₹ INR</button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span data-i18n="btnExportCsv">Export CSV</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="simulateLeadBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path></svg>
+              <span data-i18n="btnSimulateLead">Simulate New Lead</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Top KPI Bar -->
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title" data-i18n="kpiTotalLeads">Total Leads</span>
+            <span class="kpi-icon kpi-icon-indigo" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiTotalLeadsValue">8</div>
+          <div class="kpi-sub" id="kpiTotalLeadsSub">2 New • 4 Replied</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title" data-i18n="kpiReplyTime">Avg. AI Reply Time</span>
+            <span class="kpi-icon kpi-icon-blue" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiReplyTimeValue">1.8 sec</div>
+          <div class="kpi-sub" data-i18n="kpiReplyTimeSub">24/7 instant qualification</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title" data-i18n="kpiBooked">Booked Appointments</span>
+            <span class="kpi-icon kpi-icon-emerald" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiBookedValue">2</div>
+          <div class="kpi-sub" id="kpiBookedSub">25% conversion rate</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title" data-i18n="kpiPipeline">Estimated Pipeline Value</span>
+            <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiPipelineValue">$0</div>
+          <div class="kpi-sub" id="kpiPipelineSub">Booked: $0</div>
+        </article>
+      </section>
+
+      <!-- Inbox View -->
+      <section id="inboxView" class="workspace-panel">
+        <div class="toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Lead status filter">
+            <button type="button" class="filter-pill active" data-status="All" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-pill" data-status="New" data-i18n="statusNew">New</button>
+            <button type="button" class="filter-pill" data-status="Replied" data-i18n="statusReplied">Replied</button>
+            <button type="button" class="filter-pill" data-status="Booked" data-i18n="statusBooked">Booked</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search leads by name, message, or contact..." />
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th data-i18n="colLead">Lead</th>
+                <th data-i18n="colEnquiry">Enquiry Message</th>
+                <th data-i18n="colBudget">Budget</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colReplySpeed">AI Reply</th>
+                <th class="text-right" data-i18n="colAction">Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state hidden">
+            <p data-i18n="emptyState">No leads match your current filter.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="settingsView" class="workspace-panel settings-panel hidden">
+        <div class="settings-header">
+          <div>
+            <h2 class="settings-title" data-i18n="settingsTitle">AI &amp; Automation Settings</h2>
+            <p class="settings-desc" data-i18n="settingsDesc">
+              Everything stays in your browser's local storage. Use Mock AI Mode for instant client demos, or plug in your own API key and n8n webhook for live replies.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-danger-outline" id="resetDemoBtn">
+            <span data-i18n="btnResetDemo">Reset Demo Data</span>
+          </button>
+        </div>
+
+        <form id="settingsForm" class="settings-grid">
+          <div class="settings-card">
+            <h3 class="card-heading" data-i18n="settingsAiHeading">AI Response Engine</h3>
+
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="settingsUseLiveAi">Enable Live AI API Calls</div>
+                <div class="toggle-hint" data-i18n="settingsUseLiveAiHint">When off, LeadQuill uses fast, natural Mock AI replies (~1.8 sec).</div>
+              </div>
+              <input type="checkbox" id="useLiveAiCheckbox" class="switch-input" />
+            </label>
+
+            <div class="form-group">
+              <label for="aiProviderSelect" class="form-label" data-i18n="settingsProvider">AI Provider</label>
+              <select id="aiProviderSelect" class="form-control">
+                <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="apiKeyInput" class="form-label" data-i18n="settingsApiKey">Gemini or OpenAI API Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="apiKeyInput" class="form-control" placeholder="Paste your API key (stored locally only)..." autocomplete="off" />
+                <button type="button" class="btn btn-ghost" id="toggleKeyVisibilityBtn" aria-label="Show or hide API key">Show</button>
+              </div>
+              <small class="form-help" data-i18n="settingsApiKeyHelp">Only sent directly from your browser to your selected AI provider when Live AI is enabled.</small>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3 class="card-heading" data-i18n="settingsWebhookHeading">n8n / Automation Webhook</h3>
+
+            <div class="form-group">
+              <label for="webhookUrlInput" class="form-label" data-i18n="settingsWebhookUrl">n8n Webhook URL</label>
+              <input type="url" id="webhookUrlInput" class="form-control" placeholder="https://your-n8n-instance.com/webhook/leadquill" />
+              <small class="form-help" data-i18n="settingsWebhookHelp">Optional: Automatically sends a JSON payload whenever a new lead arrives or gets marked as Booked.</small>
+            </div>
+
+            <div class="webhook-actions">
+              <button type="button" class="btn btn-secondary" id="testWebhookBtn">
+                <span data-i18n="btnTestWebhook">Send Test Webhook</span>
+              </button>
+            </div>
+
+            <div class="hosting-tip">
+              <strong data-i18n="hostingTipTitle">100% Static Hosting Ready</strong>
+              <p data-i18n="hostingTipDesc">Upload this folder directly to Netlify Drop, Cloudflare Pages, or Hostinger public_html—no Node.js, Python, or database required.</p>
+            </div>
+          </div>
+
+          <div class="settings-footer">
+            <button type="submit" class="btn btn-primary">
+              <span data-i18n="btnSaveSettings">Save Settings</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-over Lead Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="leadDrawer" class="lead-drawer hidden" aria-labelledby="drawerLeadName" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges">
+          <span id="drawerStatusBadge" class="status-pill status-replied">Replied</span>
+          <span id="drawerLangBadge" class="lang-pill">English</span>
+        </div>
+        <h2 id="drawerLeadName" class="drawer-title">Lead Name</h2>
+        <p id="drawerLeadContact" class="drawer-contact">phone • email</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close lead details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-meta-grid">
+        <div class="meta-box">
+          <span class="meta-label" data-i18n="colBudget">Budget</span>
+          <strong id="drawerBudget" class="meta-value">$0</strong>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label" data-i18n="colStatus">Status</span>
+          <select id="drawerStatusSelect" class="select-input select-compact">
+            <option value="New">New</option>
+            <option value="Replied">Replied</option>
+            <option value="Booked">Booked</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label-row">
+          <span class="section-label" data-i18n="drawerCustomerEnquiry">Customer Enquiry</span>
+          <span id="drawerCreatedAt" class="section-time">Just now</span>
+        </div>
+        <div id="drawerMessage" class="enquiry-bubble"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label-row">
+          <label for="drawerReplyTextarea" class="section-label" data-i18n="drawerAiReply">AI Drafted Reply</label>
+          <button type="button" class="text-btn" id="regenerateReplyBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <span data-i18n="btnRegenerate">Regenerate</span>
+          </button>
+        </div>
+        <textarea id="drawerReplyTextarea" class="reply-textarea" rows="6" placeholder="Write or edit the AI reply..."></textarea>
+        <div class="reply-actions-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="copyReplyBtn">
+            <span data-i18n="btnCopyReply">Copy Reply</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="saveReplyBtn">
+            <span data-i18n="btnSaveReply">Save Reply</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-emerald btn-block" id="markBookedBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span data-i18n="btnMarkBooked">Mark as Booked</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
